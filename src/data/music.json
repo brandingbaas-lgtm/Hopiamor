@@ -13,7 +13,8 @@
     "hopiAmor": true,
     "color": "coral",
     "motif": "mic",
-    "status": "geverifieerd"
+    "status": "geverifieerd",
+    "image": "/images/artiesten/cache-royale.webp"
   },
   {
     "id": "skinto",
@@ -28,7 +29,8 @@
     "hopiAmor": true,
     "color": "ink",
     "motif": "mic",
-    "status": "geverifieerd"
+    "status": "geverifieerd",
+    "image": "/images/artiesten/skinto.webp"
   },
   {
     "id": "angel-d",
@@ -43,7 +45,8 @@
     "hopiAmor": true,
     "color": "sun",
     "motif": "people",
-    "status": "geverifieerd"
+    "status": "geverifieerd",
+    "image": "/images/artiesten/angel-d.webp"
   },
   {
     "id": "ray-vibes",
@@ -57,7 +60,8 @@
     "hopiAmor": true,
     "color": "sea",
     "motif": "waves",
-    "status": "geverifieerd"
+    "status": "geverifieerd",
+    "image": "/images/artiesten/ray-vibes.webp"
   },
   {
     "id": "tera-kora",
@@ -71,7 +75,8 @@
     "hopiAmor": true,
     "color": "palm",
     "motif": "palm",
-    "status": "geverifieerd"
+    "status": "geverifieerd",
+    "image": "/images/artiesten/tera-kora.webp"
   },
   {
     "id": "troy-dominiq",
@@ -85,7 +90,8 @@
     "hopiAmor": true,
     "color": "plum",
     "motif": "star",
-    "status": "geverifieerd"
+    "status": "geverifieerd",
+    "image": "/images/artiesten/troy-dominiq.webp"
   },
   {
     "id": "jahari",
@@ -99,7 +105,8 @@
     "hopiAmor": true,
     "color": "sun",
     "motif": "sun",
-    "status": "geverifieerd"
+    "status": "geverifieerd",
+    "image": "/images/artiesten/jahari.webp"
   },
   {
     "id": "kulchaman",
@@ -114,7 +121,8 @@
     "hopiAmor": true,
     "color": "palm",
     "motif": "drum",
-    "status": "geverifieerd"
+    "status": "geverifieerd",
+    "image": "/images/artiesten/kulchaman.webp"
   },
   {
     "id": "omdtheartist",
@@ -129,7 +137,8 @@
     "hopiAmor": true,
     "color": "coral",
     "motif": "star",
-    "status": "geverifieerd"
+    "status": "geverifieerd",
+    "image": "/images/artiesten/omdtheartist.webp"
   },
   {
     "id": "izaline-calister",

@@ -21,26 +21,35 @@ const artists = music.filter((m) => m.hopiAmor).slice(0, 4);
 const issue = new Date().toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' });
 ---
 <Base title={site.name}>
-  <section class="masthead">
+  <section class="hero center has-video" id="top">
+    <video autoplay muted loop playsinline preload="none" poster="" aria-hidden="true">
+      <source src="/video/hopi-amor-bg.mp4" type="video/mp4" />
+    </video>
     <div class="wrap">
-      <div class="issue-line">
-        <span>Editie {issue}</span>
-        <span>Afro-Caribisch Nederland</span>
-        <span>Vanuit Amersfoort</span>
+      <span class="eyebrow">Magazine · Agenda · Gids · Community</span>
+      <h1>Alles over Afro-Caribische cultuur in Nederland. <em>Nos ta huntu!</em></h1>
+      <p class="lede">Waar eet je stoba buiten Willemstad? Wie speelt er dit najaar? Waar staat de dominotafel? Het magazine en de gids van Afro-Caribisch Nederland, gemaakt door de mensen achter het Caribbean Family Festival in FLUOR Amersfoort.</p>
+      <div class="stats mt-1">
+        <div class="stat"><span>Sfeer &amp; liefde</span><strong>Bieuw &amp; nobo</strong><span style="color:rgba(255,255,255,.55)">generaties verbonden</span></div>
+        <div class="stat"><span>Volksfavoriet</span><strong>Caché Royale</strong><span style="color:rgba(255,255,255,.55)">live EP pre-release</span></div>
+        <div class="stat"><span>Pre-registraties 2027</span><strong>284 VIPs</strong><span style="color:rgba(255,255,255,.55)">vroegboekstatus actief</span></div>
+        <div class="stat"><span>Gemiddelde score</span><strong>4,8 / 5</strong><span style="color:rgba(255,255,255,.55)">gebaseerd op bezoekers</span></div>
       </div>
-      <p class="nameplate" aria-hidden="true"><span>Hopi</span><span class="amor">Amor</span></p>
-      <h1 class="sr-only">Hopi Amor, magazine en gids voor Afro-Caribisch Nederland</h1>
-      <div class="standfirst">
-        <p class="lede">Waar eet je stoba buiten Willemstad? Wie speelt er dit najaar? Waar staat de dominotafel? Het magazine en de gids van Afro-Caribisch Nederland, gemaakt door de mensen achter het Caribbean Family Festival in FLUOR.</p>
-        <div class="btn-row"><a class="btn coral" href="/agenda/">Agenda</a><a class="btn ghost" href="/aanmelden/">Iets aanmelden</a></div>
-      </div>
+      <div class="btn-row mt-2"><a class="btn sun" href="/agenda/">Bekijk de agenda</a><a class="btn ghost" href="/festival/#vip">Meld je aan voor 2027</a></div>
+    </div>
+  </section>
 
+  <section class="section">
+    <div class="wrap">
+      <SectionHead eyebrow="Magazine" title="Verhalen uit de community" more={{ href: '/magazine/', label: 'Alle verhalen' }} />
       <div class="cover-grid">
         <a class="cover-story" href={`/magazine/${featured.id}/`}>
           <div class="cover"><Art photo={getPhoto(featured.data.photo)} sizes="(max-width: 900px) 100vw, 60vw" eager color={featured.data.color} motif={featured.data.motif} label={featured.data.coverWord} kicker="Coververhaal" image={featured.data.image} /></div>
-          <span class={`tag ${featured.data.tagColor ?? ''}`}>{featured.data.category}</span>
-          <h2>{featured.data.title}</h2>
-          <p class="lede">{featured.data.description}</p>
+          <div class="cover-body">
+            <span class={`tag ${featured.data.tagColor ?? ''}`}>{featured.data.category}</span>
+            <h2>{featured.data.title}</h2>
+            <p class="lede">{featured.data.description}</p>
+          </div>
         </a>
         <aside class="issue-index">
           <h3>In dit nummer</h3>
@@ -55,7 +64,7 @@ const issue = new Date().toLocaleDateString('nl-NL', { month: 'long', year: 'num
     </div>
   </section>
 
-  <section class="section tight">
+  <section class="section tight" style="padding-top:0">
     <div class="wrap">
       <nav class="rubrieken" aria-label="Rubrieken">
         <a class="rubriek" href="/agenda/"><b>01</b><strong>Agenda</strong><span>Festivals, feesten, Keti Koti en dominoavonden</span></a>
@@ -107,7 +116,7 @@ const issue = new Date().toLocaleDateString('nl-NL', { month: 'long', year: 'num
       <div class="grid cols-4">
         {artists.map((a) => (
           <article class="card">
-            <div class="cover square"><Art photo={getPhoto(a.photo)} sizes="(max-width: 640px) 100vw, 25vw" color={a.color as any} motif={a.motif as any} label={a.name} kicker={a.kind} /></div>
+            <div class="cover square"><Art photo={getPhoto(a.photo)} image={a.image} alt={a.name} sizes="(max-width: 640px) 100vw, 25vw" color={a.color as any} motif={a.motif as any} label={a.name} kicker={a.kind} /></div>
             <div class="body">
               <div class="meta">{a.genres.join(' · ')}</div>
               <h3>{a.name}</h3>

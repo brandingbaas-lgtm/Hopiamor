@@ -1,14 +1,15 @@
 ---
 import { site } from '../lib/site';
+import Logo from './Logo.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap">
     <div class="cols">
       <div>
-        <h4>Over Hopi Amor</h4>
-        <p style="max-width:34ch">Magazine, agenda en gids voor Afro-Caribische cultuur in Nederland. Ontstaan uit het Caribbean Family Festival in FLUOR Amersfoort.</p>
-        <p><strong style="color:var(--sun)">Nos ta huntu.</strong></p>
+        <Logo tagline={false} />
+        <p style="max-width:34ch;margin-top:1.1rem">Magazine, agenda en gids voor Afro-Caribische cultuur in Nederland. Ontstaan uit het Caribbean Family Festival in FLUOR Amersfoort.</p>
+        <p><strong style="color:var(--yellow)">Nos ta huntu.</strong></p>
       </div>
       <div>
         <h4>Ontdek</h4>
@@ -44,9 +45,8 @@ const year = new Date().getFullYear();
       </div>
     </div>
     <div class="bottom">
-      <span>© {year} Hopi Amor, Amersfoort</span>
-      <span>Hopi amor = veel liefde (Papiamentu)</span>
+      <span>Hopi Amor · Caribbean Family Festival · FLUOR Amersfoort</span>
+      <span>© {year} Hopi Amor Experience · Hopi amor = veel liefde</span>
     </div>
-    <p class="footer-plate" aria-hidden="true"><span>Hopi</span><span>Amor</span></p>
   </div>
 </footer>

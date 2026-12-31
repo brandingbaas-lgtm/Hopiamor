@@ -27,7 +27,7 @@ const words: Record<string, string> = {
 const text = label ?? initials ?? words[motif];
 const lines = text.split(/\s+/);
 const longest = Math.max(3, ...lines.map((l) => l.length));
-const widthFit = Math.min(40, 158 / longest).toFixed(1);
+const widthFit = Math.min(34, 112 / longest).toFixed(1);
 const heightFit = (74 / (lines.length * 0.95)).toFixed(1);
 ---
 {photo ? (
