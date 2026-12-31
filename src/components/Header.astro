@@ -4,15 +4,6 @@ import Logo from './Logo.astro';
 const path = Astro.url.pathname;
 const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 ---
-<div class="ticker" aria-hidden="true">
-  <span>
-    {Array.from({ length: 2 }).map(() => (
-      <>
-        Nos ta huntu <i>■</i> Magazine <i>■</i> Agenda <i>■</i> Eten <i>■</i> Muziek <i>■</i> Makers <i>■</i> Community <i>■</i> Hopi Amor Festival 2027 <i>■</i> Amersfoort en heel Nederland <i>■</i>
-      </>
-    ))}
-  </span>
-</div>
 <header class="site-header">
   <div class="wrap">
     <Logo />
