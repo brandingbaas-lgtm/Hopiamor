@@ -8,7 +8,8 @@ Zie [`docs/analyse-huidige-website.md`](docs/analyse-huidige-website.md) voor de
 
 - [Astro 7](https://astro.build) (statische site, geen backend nodig)
 - Lettertypes zelf gehost via Fontsource (Outfit en Inter, dezelfde als op de festivalsite): geen verzoeken naar Google
-- Huisstijl van hopiamor.nl: oranje `#ff6321`, geel `#ffb800`, rood `#e31e24`, aardebruin `#4a3728` op `#f5f5f0`; logo, artiestenfoto's en hero-video komen van de festivalsite (`public/images`, `public/video`)
+- Huisstijl van hopiamor.nl: oranje `#ff6321`, geel `#ffb800`, rood `#e31e24`, aardebruin `#4a3728` op `#f5f5f0`; logo, artiestenfoto's en het logo en de artiestenfoto's komen van de festivalsite (`public/images`)
+- Podcast: afleveringen staan in `src/data/podcast.json` (YouTube-id, titel, omschrijving, thumbnail-id uit `photos.json`); de speler laadt pas na een klik via youtube-nocookie.com
 - Plain CSS in `src/styles/global.css` (design tokens: `--sun`, `--coral`, `--sea`, `--palm`, `--plum`, `--ink`, `--paper`)
 - Content collections (markdown) voor het magazine, JSON voor de gidsen
 - `@astrojs/sitemap` voor SEO

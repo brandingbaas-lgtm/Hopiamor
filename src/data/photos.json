@@ -174,5 +174,29 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Handelskade_Willemstad_-_Curacao.jpg"
+  },
+  "podcast-yeline": {
+    "src": "https://i.ytimg.com/vi/QS-KV3Py_RE/hqdefault.jpg",
+    "width": 480,
+    "height": 360,
+    "alt": "Still uit de Hopi Amor Podcast, aflevering met Yeline",
+    "caption": "Hopi Amor Podcast: Yeline",
+    "author": "Hopi Amor Podcast (RAYGOTVIBES)",
+    "license": "Eigen beeld",
+    "licenseUrl": "https://youtu.be/QS-KV3Py_RE",
+    "source": "https://youtu.be/QS-KV3Py_RE",
+    "via": "via YouTube"
+  },
+  "podcast-intro": {
+    "src": "https://i.ytimg.com/vi/jZNElbMvNyM/hqdefault.jpg",
+    "width": 480,
+    "height": 360,
+    "alt": "Still uit de intro-animatie van de Hopi Amor Podcast",
+    "caption": "Hopi Amor Podcast: intro",
+    "author": "Hopi Amor Podcast (RAYGOTVIBES)",
+    "license": "Eigen beeld",
+    "licenseUrl": "https://youtu.be/jZNElbMvNyM",
+    "source": "https://youtu.be/jZNElbMvNyM",
+    "via": "via YouTube"
   }
 }

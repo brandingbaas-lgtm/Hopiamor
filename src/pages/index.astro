@@ -9,6 +9,8 @@ import { getCollection } from 'astro:content';
 import events from '../data/events.json';
 import food from '../data/food.json';
 import music from '../data/music.json';
+import episodes from '../data/podcast.json';
+import YouTube from '../components/YouTube.astro';
 import { site } from '../lib/site';
 import { getPhoto } from '../lib/photos';
 
@@ -21,21 +23,25 @@ const artists = music.filter((m) => m.hopiAmor).slice(0, 4);
 const issue = new Date().toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' });
 ---
 <Base title={site.name}>
-  <section class="hero center has-video" id="top">
-    <video autoplay muted loop playsinline preload="none" poster="" aria-hidden="true">
-      <source src="/video/hopi-amor-bg.mp4" type="video/mp4" />
-    </video>
+  <section class="hero center" id="top">
     <div class="wrap">
-      <span class="eyebrow">Magazine · Agenda · Gids · Community</span>
-      <h1>Alles over Afro-Caribische cultuur in Nederland. <em>Nos ta huntu!</em></h1>
-      <p class="lede">Waar eet je stoba buiten Willemstad? Wie speelt er dit najaar? Waar staat de dominotafel? Het magazine en de gids van Afro-Caribisch Nederland, gemaakt door de mensen achter het Caribbean Family Festival in FLUOR Amersfoort.</p>
-      <div class="stats mt-1">
-        <div class="stat"><span>Sfeer &amp; liefde</span><strong>Bieuw &amp; nobo</strong><span style="color:rgba(255,255,255,.55)">generaties verbonden</span></div>
-        <div class="stat"><span>Volksfavoriet</span><strong>Caché Royale</strong><span style="color:rgba(255,255,255,.55)">live EP pre-release</span></div>
-        <div class="stat"><span>Pre-registraties 2027</span><strong>284 VIPs</strong><span style="color:rgba(255,255,255,.55)">vroegboekstatus actief</span></div>
-        <div class="stat"><span>Gemiddelde score</span><strong>4,8 / 5</strong><span style="color:rgba(255,255,255,.55)">gebaseerd op bezoekers</span></div>
-      </div>
-      <div class="btn-row mt-2"><a class="btn sun" href="/agenda/">Bekijk de agenda</a><a class="btn ghost" href="/festival/#vip">Meld je aan voor 2027</a></div>
+      <span class="eyebrow">Community · Magazine · Agenda · Podcast · Festival</span>
+      <h1>Het platform voor Afro-Caribisch Nederland. <em>Nos ta huntu.</em></h1>
+      <p class="lede">Waar eet je stoba buiten Willemstad? Wie speelt er dit najaar? Waar staat de dominotafel? Hopi Amor brengt de community bij elkaar: verhalen, een agenda, een gids, een podcast en één keer per jaar het Caribbean Family Festival in Amersfoort.</p>
+      <div class="btn-row mt-2"><a class="btn sun" href="/agenda/">Bekijk de agenda</a><a class="btn ghost" href="/podcast/">Luister de podcast</a></div>
+    </div>
+  </section>
+
+  <section class="section tight" style="padding-top:1.5rem">
+    <div class="wrap">
+      <nav class="rubrieken" aria-label="Rubrieken">
+        <a class="rubriek" href="/magazine/"><b>01</b><strong>Magazine</strong><span>Verhalen uit de community</span></a>
+        <a class="rubriek" href="/agenda/"><b>02</b><strong>Agenda</strong><span>Festivals, Keti Koti, dominoavonden</span></a>
+        <a class="rubriek" href="/eten/"><b>03</b><strong>Eten</strong><span>Sancocho, stoba, roti en pom</span></a>
+        <a class="rubriek" href="/muziek/"><b>04</b><strong>Muziek</strong><span>Bands, DJ's, zangers en rappers</span></a>
+        <a class="rubriek" href="/podcast/"><b>05</b><strong>Podcast</strong><span>Gesprekken met de community</span></a>
+        <a class="rubriek" href="/festival/"><b>06</b><strong>Festival</strong><span>Caribbean Family Festival, Amersfoort</span></a>
+      </nav>
     </div>
   </section>
 
@@ -64,17 +70,6 @@ const issue = new Date().toLocaleDateString('nl-NL', { month: 'long', year: 'num
     </div>
   </section>
 
-  <section class="section tight" style="padding-top:0">
-    <div class="wrap">
-      <nav class="rubrieken" aria-label="Rubrieken">
-        <a class="rubriek" href="/agenda/"><b>01</b><strong>Agenda</strong><span>Festivals, feesten, Keti Koti en dominoavonden</span></a>
-        <a class="rubriek" href="/eten/"><b>02</b><strong>Eten</strong><span>Sancocho, stoba, roti en pom, per stad</span></a>
-        <a class="rubriek" href="/muziek/"><b>03</b><strong>Muziek</strong><span>Bands, DJ's, zangers en rappers</span></a>
-        <a class="rubriek" href="/makers/"><b>04</b><strong>Makers</strong><span>Vertellers, dansers, dichters</span></a>
-        <a class="rubriek" href="/community/"><b>05</b><strong>Community</strong><span>Organisaties en netwerken</span></a>
-      </nav>
-    </div>
-  </section>
 
   <section class="section sand">
     <div class="wrap">
@@ -121,6 +116,24 @@ const issue = new Date().toLocaleDateString('nl-NL', { month: 'long', year: 'num
               <div class="meta">{a.genres.join(' · ')}</div>
               <h3>{a.name}</h3>
               <p>{a.summary}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead eyebrow="Podcast" title="De Hopi Amor Podcast" more={{ href: '/podcast/', label: 'Alle afleveringen' }} />
+      <div class="grid cols-2">
+        {episodes.map((e) => (
+          <article class="card">
+            <div class="cover" style="aspect-ratio:16/9"><YouTube id={e.youtubeId} title={`${e.kind}: ${e.title}`} photo={e.photo} /></div>
+            <div class="body">
+              <div class="meta"><span class="tag coral">{e.kind}</span></div>
+              <h3>{e.title}</h3>
+              <p>{e.description}</p>
             </div>
           </article>
         ))}

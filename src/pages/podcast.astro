@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import YouTube from '../components/YouTube.astro';
+import episodes from '../data/podcast.json';
+---
+<Base title="Podcast" description="De Hopi Amor Podcast: gesprekken over Afro-Caribische cultuur, muziek en het leven in Nederland. Kijk de afleveringen.">
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Podcast</span>
+      <h1>De Hopi Amor <em>Podcast</em></h1>
+      <p class="lede">Gesprekken met mensen uit de community: over wortels, muziek, eten, familie en het leven tussen de eilanden en Nederland. Te zien op YouTube via het kanaal RAYGOTVIBES.</p>
+      <div class="grid cols-2 mt-2">
+        {episodes.map((e) => (
+          <article class="card">
+            <div class="cover" style="aspect-ratio:16/9"><YouTube id={e.youtubeId} title={`${e.kind}: ${e.title}`} photo={e.photo} /></div>
+            <div class="body">
+              <div class="meta"><span class="tag coral">{e.kind}</span></div>
+              <h3>{e.title}</h3>
+              <p>{e.description}</p>
+              <div class="foot"><a class="more" href={`https://youtu.be/${e.youtubeId}`} rel="noopener" target="_blank">Bekijk op YouTube</a></div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="small mt-2">De speler laadt pas na een klik, zonder cookies van YouTube tot dat moment.</p>
+    </div>
+  </section>
+  <section class="section ink">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Te gast?</span>
+        <h2>Heb jij een verhaal voor de podcast?</h2>
+        <p class="lede">Muzikant, ondernemer, oma met de beste stoba-recepten of jongere tussen twee culturen: we zoeken gasten uit de hele community.</p>
+      </div>
+      <div class="btn-row"><a class="btn sun" href="/contact/">Meld je aan als gast</a><a class="btn ghost" href="https://www.youtube.com/@raygotvibes" rel="noopener" target="_blank">Volg het kanaal</a></div>
+    </div>
+  </section>
+</Base>

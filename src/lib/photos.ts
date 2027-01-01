@@ -2,7 +2,7 @@ import photos from '../data/photos.json';
 
 export type Photo = {
   id: string; src: string; width: number; height: number; alt: string; caption: string;
-  author: string; license: string; licenseUrl: string; source: string;
+  author: string; license: string; licenseUrl: string; source: string; via?: string;
 };
 
 export const allPhotos: Record<string, Photo> = Object.fromEntries(
