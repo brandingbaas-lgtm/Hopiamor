@@ -1,0 +1,29 @@
+---
+/**
+ * Privacy-friendly YouTube embed: shows a locally served thumbnail and only
+ * loads the (cookie-free) player after a click.
+ */
+import Photo from './Photo.astro';
+import { getPhoto } from '../lib/photos';
+interface Props { id: string; title: string; photo?: string; sizes?: string; }
+const { id, title, photo, sizes = '(max-width: 900px) 100vw, 50vw' } = Astro.props;
+const p = getPhoto(photo);
+---
+<div class="yt" data-yt={id} data-title={title}>
+  <button class="yt-play" type="button" aria-label={`Speel af: ${title}`}>
+    {p ? <Photo photo={p} id={p.id} sizes={sizes} class="yt-thumb" /> : <img class="yt-thumb" src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />}
+    <span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+  </button>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.yt').forEach((el) => {
+    el.querySelector('.yt-play')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${el.dataset.yt}?autoplay=1&rel=0`;
+      f.title = el.dataset.title || 'Hopi Amor Podcast';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      el.replaceChildren(f);
+    });
+  });
+</script>

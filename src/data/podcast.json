@@ -1,0 +1,18 @@
+[
+  {
+    "id": "yeline",
+    "youtubeId": "QS-KV3Py_RE",
+    "title": "Yeline",
+    "kind": "Aflevering",
+    "description": "Een gesprek met Yeline in de Hopi Amor Podcast: over wortels, muziek en het leven tussen de eilanden en Nederland.",
+    "photo": "podcast-yeline"
+  },
+  {
+    "id": "intro",
+    "youtubeId": "jZNElbMvNyM",
+    "title": "Intro",
+    "kind": "Intro-animatie",
+    "description": "De intro van de Hopi Amor Podcast, in 32 seconden. Zo klinkt en voelt het programma.",
+    "photo": "podcast-intro"
+  }
+]

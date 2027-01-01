@@ -1,9 +1,9 @@
 export const site = {
   name: 'Hopi Amor',
-  tagline: 'Het platform voor Afro-Caribische cultuur in Nederland',
+  tagline: 'Community-platform voor Afro-Caribische cultuur in Nederland',
   motto: 'Nos ta huntu',
   description:
-    'Hopi Amor is het online magazine en de gids voor Afro-Caribische cultuur in Nederland: agenda, eten, muziek, makers en community. Ontstaan uit het Caribbean Family Festival in Amersfoort.',
+    'Hopi Amor is het community-platform voor Afro-Caribische cultuur in Nederland: magazine, agenda, eetgids, muziek, podcast en het jaarlijkse Caribbean Family Festival in Amersfoort.',
   email: import.meta.env.PUBLIC_CONTACT_EMAIL || 'info@hopiamor.nl',
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || '',
   instagram: 'https://www.instagram.com/hopiamor/',
@@ -16,6 +16,7 @@ export const nav = [
   { href: '/agenda/', label: 'Agenda' },
   { href: '/eten/', label: 'Eten' },
   { href: '/muziek/', label: 'Muziek' },
+  { href: '/podcast/', label: 'Podcast' },
   { href: '/makers/', label: 'Makers' },
   { href: '/community/', label: 'Community' },
   { href: '/festival/', label: 'Festival' },
